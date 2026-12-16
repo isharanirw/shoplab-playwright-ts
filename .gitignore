@@ -2,6 +2,7 @@
 # Playwright
 node_modules/
 playwright-report/
+scratch/
 test-results/
 .env
 /blob-report/
