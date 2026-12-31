@@ -17,6 +17,15 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+    - name: Wake up ShopLab
+      run: |
+        for i in $(seq 1 30); do
+          if curl -sf https://shoplab-ffm2.onrender.com/api/health; then
+            echo "ShopLab is awake"; exit 0
+          fi
+          echo "Waiting for ShopLab... ($i/30)"; sleep 5
+        done
+        echo "ShopLab did not wake up in time"; exit 1
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
